@@ -21,6 +21,7 @@ if st.button("Analyse"):
     st.write("Number of words:", len(words))
     st.write("Number of characters:", len(text))
 
+    text = text.replace("\r\n", "\n")
     chunks = text.split("\n\n")
 
     st.subheader("Document Chunks")

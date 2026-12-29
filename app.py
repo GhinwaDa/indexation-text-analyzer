@@ -10,7 +10,7 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file is not None:
-    text = uploaded_file.read().decode("utf-8")
+    text = uploaded_file.getvalue().decode("utf-8")
 else:
     text = st.text_area("Enter your text")
 
@@ -19,5 +19,14 @@ if st.button("Analyse"):
     words = text.split()
 
     st.write("Number of words:", len(words))
-
     st.write("Number of characters:", len(text))
+
+    chunks = text.split("\n\n")
+
+    st.subheader("Document Chunks")
+
+    st.write("Number of chunks:", len(chunks))
+
+    for i in range(len(chunks)):
+        st.write("Chunk", i + 1)
+        st.write(chunks[i])

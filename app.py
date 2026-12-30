@@ -14,7 +14,7 @@ if uploaded_file is not None:
 else:
     text = st.text_area("Enter your text")
 
-if st.button("Analyse"):
+if text.strip():
 
     # Text analysis
     words = text.split()
@@ -57,3 +57,27 @@ if st.button("Analyse"):
 
     st.subheader("Inverted Index")
     st.write(index)
+
+    # Retrieval
+    st.subheader("Information Retrieval")
+
+    query = st.text_input("Enter a keyword")
+
+    if st.button("Search"):
+
+        query = query.lower().strip().strip(".,!?;:")
+
+        if query in index:
+
+            locations = index[query]
+
+            st.write("Number of matching chunks:",
+                     len(locations))
+
+            for location in locations:
+
+                st.write("Chunk", location)
+                st.write(chunks[location - 1])
+
+        else:
+            st.write("No matching chunks found.")

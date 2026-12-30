@@ -58,18 +58,35 @@ if text.strip():
     st.subheader("Inverted Index")
     st.write(index)
 
-    # Retrieval
+        # Retrieval
     st.subheader("Information Retrieval")
 
-    query = st.text_input("Enter a keyword")
+    query = st.text_input("Enter your question")
 
     if st.button("Search"):
 
-        query = query.lower().strip().strip(".,!?;:")
+        query_words = query.lower().split()
 
-        if query in index:
+        stop_words = ["what", "is", "a", "an", "the",
+                      "of", "in", "and", "how", "does",
+                      "do", "to", "are", "can"]
 
-            locations = index[query]
+        locations = []
+
+        for word in query_words:
+
+            word = word.strip(".,!?;:")
+
+            if word not in stop_words:
+
+                if word in index:
+
+                    for location in index[word]:
+
+                        if location not in locations:
+                            locations.append(location)
+
+        if locations:
 
             st.write("Number of matching chunks:",
                      len(locations))

@@ -58,7 +58,7 @@ if text.strip():
     st.subheader("Inverted Index")
     st.write(index)
 
-        # Retrieval
+    # Retrieval
     st.subheader("Information Retrieval")
 
     query = st.text_input("Enter your question")
@@ -86,7 +86,7 @@ if text.strip():
                         if location not in locations:
                             locations.append(location)
 
-                if locations:
+        if locations:
 
             st.write("Number of matching chunks:",
                      len(locations))

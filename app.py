@@ -86,15 +86,35 @@ if text.strip():
                         if location not in locations:
                             locations.append(location)
 
-        if locations:
+                if locations:
 
             st.write("Number of matching chunks:",
                      len(locations))
+
+            retrieved_chunks = []
 
             for location in locations:
 
                 st.write("Chunk", location)
                 st.write(chunks[location - 1])
+
+                retrieved_chunks.append(chunks[location - 1])
+
+            # Augmentation
+            context = "\n\n".join(retrieved_chunks)
+
+            prompt = f"""Answer the question based on the provided context.
+If the answer is not in the context, say so.
+
+Context:
+{context}
+
+Question:
+{query}
+"""
+
+            st.subheader("Augmented Prompt")
+            st.write(prompt)
 
         else:
             st.write("No matching chunks found.")
